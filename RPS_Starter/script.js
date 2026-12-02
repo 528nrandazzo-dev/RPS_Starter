@@ -22,12 +22,21 @@ function playRound(playerChoice){
 
 // Computer Choice
 let randomNumber = Math.floor(Math.random() * 3)
+let computerChoice 
+if (randomNumber === 0){
+    computerChoice = 'rock';
+}else if (randomNumber === 1){
+    computerChoice = 'paper'
+} else {
+    computerChoice= 'scissors'
+}
+ console.log("Computers choice: " + computerChoice)
 
 
+// show choices as images on screen
 
-
-
-
+document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
+document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
 
 }
 
