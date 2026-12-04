@@ -41,3 +41,6 @@ document.getElementById('computerImg').src = "images/" + computerChoice + ".png"
 }
 
 
+if (playerChoice === computerChoice ) {
+    result ="Its a Tie"
+}
