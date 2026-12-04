@@ -24,19 +24,19 @@ function playRound(playerChoice){
 let randomNumber = Math.floor(Math.random() * 3)
 let computerChoice 
 if (randomNumber === 0){
-    computerChoice = 'rock';
+    computerChoice = 'CA';
 }else if (randomNumber === 1){
-    computerChoice = 'paper'
+    computerChoice = 'Iron Man'
 } else {
-    computerChoice= 'scissors'
+    computerChoice= 'Thanos'
 }
  console.log("Computers choice: " + computerChoice)
 
 
 // show choices as images on screen
 
-document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
-document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
+document.getElementById('playerImg').src = "images/" + playerChoice + ".png"
+document.getElementById('computerImg').src = "images/" + computerChoice + ".png"
 
 }
 
