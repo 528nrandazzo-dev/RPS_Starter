@@ -44,3 +44,15 @@ document.getElementById('computerImg').src = "images/" + computerChoice + ".png"
 if (playerChoice === computerChoice ) {
     result ="Its a Tie"
 }
+if (computerChoice === 'CA'&& playerChoice === 'Iron Man') {
+    computerWins = computerWins + 1
+    document.getElementById('computerScore').textContent = computerWins
+}
+
+if (playerChoice === 'Thanos') {
+if (computerChoice === 'Iron Man') {
+ return 'The Computer Won!'
+} else {
+    return 'You Win!'
+}
+}
