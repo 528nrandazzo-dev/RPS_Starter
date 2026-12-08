@@ -1,4 +1,4 @@
-```html
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -24,7 +24,7 @@
 
   <main class="container">
 
-    <!-- TOP ROW: title left, scores right -->
+    <!-- TOP ROW -->
     <div class="row align-items-end g-4 mb-4">
 
       <div class="col-lg-7">
@@ -55,7 +55,7 @@
 
     </div>
 
-    <!-- MAIN ROW: arena left, roster right -->
+    <!-- MAIN ROW -->
     <div class="row g-4 align-items-start">
 
       <div class="col-lg-8">
@@ -69,6 +69,7 @@
 
           <div class="row g-3 position-relative arena-row">
 
+            <!-- PLAYER -->
             <div class="col-6">
               <div class="choice-card player-card">
                 <div class="card-top">
@@ -81,13 +82,14 @@
                 <div class="character-image">
                   <img id="playerImg"
                        src="images/mystery.svg"
-                       alt="Your mystery character">
+                       alt="Your character">
                 </div>
 
                 <p>YOUR CHARACTER</p>
               </div>
             </div>
 
+            <!-- COMPUTER -->
             <div class="col-6">
               <div class="choice-card computer-card dust" style="--dx:180px; --dy:-50px; --rot:6deg; --delay:.2s">
                 <div class="card-top">
@@ -100,7 +102,7 @@
                 <div class="character-image">
                   <img id="computerImg"
                        src="images/mystery.svg"
-                       alt="Computer mystery character">
+                       alt="Computer character">
                 </div>
 
                 <p>COMPUTER CHARACTER</p>
@@ -118,6 +120,7 @@
         </section>
       </div>
 
+      <!-- CHARACTER SELECTION -->
       <div class="col-lg-4">
         <section class="fighter-selection">
 
@@ -176,12 +179,13 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <p>MARVEL BATTLE ARENA | 2026</p>
 
     <div class="footer-controls">
 
-      <!-- Hidden Infinity Gauntlet -->
+      <!-- INFINITY GAUNTLET -->
       <form class="power-group" aria-label="Infinity Gauntlet">
 
         <input type="checkbox" id="snap1" class="sr" aria-label="Gauntlet click 1 of 5">
@@ -237,4 +241,3 @@
 
 </body>
 </html>
-```
