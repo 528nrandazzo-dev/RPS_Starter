@@ -5,69 +5,6 @@ let playerName = prompt("What Is Your Name")
 if(playerName === "" || playerName === null){
     playerName = "Spoiled little kid"
 }
-if (playerName.trim().toLowerCase() === "doctor doom") {
-
-    // Prevent the Easter egg from repeating after reload
-    sessionStorage.setItem("doomEasterEggPlayed", "yes");
-
-    // Turn on green glitch
-    document.body.classList.add("doctor-doom-glitch");
-
-    // Create crash screen
-    let doomScreen = document.createElement("div");
-    doomScreen.className = "doom-crash-screen";
-
-    let doomTitle = document.createElement("h1");
-    doomTitle.textContent = "SYSTEM FAILURE";
-
-    let doomMessage = document.createElement("p");
-    doomMessage.textContent = "DOCTOR DOOM HAS TAKEN CONTROL";
-
-    let doomButton = document.createElement("button");
-    doomButton.textContent = "RESTORE SYSTEM";
-
-    doomScreen.appendChild(doomTitle);
-    doomScreen.appendChild(doomMessage);
-    doomScreen.appendChild(doomButton);
-
-    document.body.appendChild(doomScreen);
-
-    // Start YouTube sound when button is clicked
-    doomButton.addEventListener("click", function() {
-
-        doomButton.remove();
-
-        let doomAudio = document.createElement("iframe");
-
-        doomAudio.width = "560";
-        doomAudio.height = "315";
-
-        doomAudio.src =
-            "https://www.youtube.com/embed/rgfhbZiBOOo?autoplay=1&controls=0&playsinline=1";
-
-        doomAudio.title = "YouTube video player";
-
-        doomAudio.allow =
-            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-        doomAudio.referrerPolicy =
-            "strict-origin-when-cross-origin";
-
-        doomAudio.allowFullscreen = true;
-
-        doomScreen.appendChild(doomAudio);
-
-        // Completely restart the website after 5 seconds
-        setTimeout(function() {
-            sessionStorage.removeItem("doomEasterEggPlayed");
-            window.location.reload();
-        }, 5000);
-
-    });
-
-} else {
-    sessionStorage.removeItem("doomEasterEggPlayed");
-}
 
 // Update player name
 document.getElementById("greeting").textContent =
@@ -106,9 +43,53 @@ if (randomNumber === 0){
 document.getElementById('playerImg').src = "images/" + playerChoice + ".png"
 document.getElementById('computerImg').src = "images/" + computerChoice + ".png"
 
+    function determineWinner(playerChoice, computerChoice) {
+        if (playerChoice === computerChoice) {
+            return 'The game is a tie!';
+        }
+
+ if(playerChoice === 'CA') {
+    if (computerChoice === 'Iron Man') {
+        return 'The Player Wins'
+    } else {
+        return 'The Computer Wins'
+    }
+ }
+
+ if(playerChoice === 'Iron Man') {
+    if(computerChoice === 'Thanos') {
+     return 'The Player Wins'
+    } else {
+        return 'The Computer Wins'
+    }
+ }
+    
+ if(playerChoice === 'Thanos') {
+    if(computerChoice === 'CA') {
+     return 'The Player Wins'
+    } else {
+        return 'The Computer Wins'
+    }
+ }
+    };
+ let result = determineWinner(playerChoice, computerChoice);
+
+console.log(result);
+if (result === 'The Player Wins') {
+    playerWins++;
+} 
+else if (result === 'The Computer Wins') {
+    computerWins++;
 }
 
+document.getElementById('playerScore').textContent = playerWins;
+document.getElementById('computerScore').textContent = computerWins;
+};
 
 
+// Update the score
 
 
+// Display scores
+document.getElementById('playerScore').textContent = playerWins;
+document.getElementById('computerScore').textContent = computerWins;

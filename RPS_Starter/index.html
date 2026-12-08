@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -23,134 +24,149 @@
 
   <main class="container">
 
-    <section class="hero">
-      <p class="hero-label dust" style="--dx:-120px; --dy:-60px; --rot:-9deg; --delay:.5s">THE ULTIMATE SHOWDOWN</p>
-      <h1 id="greeting">Welcome, Player!</h1>
-      <p class="lead">Choose your fighter. Decide the battle.</p>
-    </section>
+    <!-- TOP ROW: title left, scores right -->
+    <div class="row align-items-end g-4 mb-4">
 
-    <div class="row justify-content-center g-3 mb-4">
-
-      <div class="col-6 col-md-4">
-        <div class="score-box">
-          <div class="score-label">YOUR WINS</div>
-          <div class="score-number" id="playerScore">0</div>
-        </div>
+      <div class="col-lg-7">
+        <section class="hero">
+          <p class="hero-label dust" style="--dx:-120px; --dy:-60px; --rot:-9deg; --delay:.5s">THE ULTIMATE SHOWDOWN</p>
+          <h1 id="greeting">Welcome, Player!</h1>
+          <p class="lead">Choose your fighter. Decide the battle.</p>
+        </section>
       </div>
 
-      <div class="col-6 col-md-4">
-        <div class="score-box dust" style="--dx:150px; --dy:-90px; --rot:10deg; --delay:.3s">
-          <div class="score-label">COMPUTER WINS</div>
-          <div class="score-number" id="computerScore">0</div>
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="score-box">
+              <div class="score-label">YOUR WINS</div>
+              <div class="score-number" id="playerScore">0</div>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="score-box dust" style="--dx:150px; --dy:-90px; --rot:10deg; --delay:.3s">
+              <div class="score-label">COMPUTER WINS</div>
+              <div class="score-number" id="computerScore">0</div>
+            </div>
+          </div>
         </div>
       </div>
 
     </div>
 
-    <section class="battle-area">
+    <!-- MAIN ROW: arena left, roster right -->
+    <div class="row g-4 align-items-start">
 
-      <div class="battle-heading">
-        <span>THE BATTLE</span>
-        <span class="battle-line"></span>
-        <span>ROUND IN PROGRESS</span>
-      </div>
+      <div class="col-lg-8">
+        <section class="battle-area">
 
-      <div class="row align-items-center justify-content-center g-3">
-
-        <div class="col-12 col-md-5">
-          <div class="choice-card player-card">
-            <div class="card-top">
-              <span>PLAYER 01</span>
-              <span>HERO</span>
-            </div>
-
-            <h2 id="playerLabel">YOUR FIGHTER</h2>
-
-            <div class="character-image">
-              <img id="playerImg"
-                   src="images/mystery.svg"
-                   alt="Your mystery character">
-            </div>
-
-            <p>YOUR CHARACTER</p>
+          <div class="battle-heading">
+            <span>THE BATTLE</span>
+            <span class="battle-line"></span>
+            <span>ROUND IN PROGRESS</span>
           </div>
-        </div>
 
-        <div class="col-12 col-md-2">
-          <div class="vs dust" style="--dx:0px; --dy:-120px; --rot:-20deg; --delay:.7s">VS</div>
-        </div>
+          <div class="row g-3 position-relative arena-row">
 
-        <div class="col-12 col-md-5">
-          <div class="choice-card computer-card dust" style="--dx:180px; --dy:-50px; --rot:6deg; --delay:.2s">
-            <div class="card-top">
-              <span>PLAYER 02</span>
-              <span>OPPONENT</span>
+            <div class="col-6">
+              <div class="choice-card player-card">
+                <div class="card-top">
+                  <span>PLAYER 01</span>
+                  <span>HERO</span>
+                </div>
+
+                <h2 id="playerLabel">YOUR FIGHTER</h2>
+
+                <div class="character-image">
+                  <img id="playerImg"
+                       src="images/mystery.svg"
+                       alt="Your mystery character">
+                </div>
+
+                <p>YOUR CHARACTER</p>
+              </div>
             </div>
 
-            <h2>COMPUTER</h2>
+            <div class="col-6">
+              <div class="choice-card computer-card dust" style="--dx:180px; --dy:-50px; --rot:6deg; --delay:.2s">
+                <div class="card-top">
+                  <span>PLAYER 02</span>
+                  <span>OPPONENT</span>
+                </div>
 
-            <div class="character-image">
-              <img id="computerImg"
-                   src="images/mystery.svg"
-                   alt="Computer mystery character">
+                <h2>COMPUTER</h2>
+
+                <div class="character-image">
+                  <img id="computerImg"
+                       src="images/mystery.svg"
+                       alt="Computer mystery character">
+                </div>
+
+                <p>COMPUTER CHARACTER</p>
+              </div>
             </div>
 
-            <p>COMPUTER CHARACTER</p>
+            <div class="vs dust" style="--dx:0px; --dy:-120px; --rot:-20deg; --delay:.7s">VS</div>
+
           </div>
-        </div>
 
+          <div class="round-result" id="roundResult">
+            Choose your fighter to begin the battle!
+          </div>
+
+        </section>
       </div>
 
-      <div class="round-result" id="roundResult">
-        Choose your fighter to begin the battle!
+      <div class="col-lg-4">
+        <section class="fighter-selection">
+
+          <div class="selection-heading dust" style="--dx:-140px; --dy:-80px; --rot:-7deg; --delay:.9s">
+            <p>SELECT YOUR CHARACTER</p>
+            <h2>CHOOSE YOUR FIGHTER</h2>
+          </div>
+
+          <div class="row g-3" id="choiceButtons">
+
+            <div class="col-12">
+              <button
+                class="btn btn-choice w-100"
+                id="CAbtn"
+                onclick="playRound('CA')">
+                <span class="fighter-number">01</span>
+                <span>CAPTAIN AMERICA</span>
+              </button>
+            </div>
+
+            <div class="col-12">
+              <button
+                class="btn btn-choice w-100 dust"
+                style="--dx:60px; --dy:-130px; --rot:12deg; --delay:.6s"
+                id="IMbtn"
+                onclick="playRound('Iron Man')">
+                <span class="fighter-number">02</span>
+                <span>IRON MAN</span>
+              </button>
+            </div>
+
+            <div class="col-12">
+              <button
+                class="btn btn-choice w-100"
+                id="THbtn"
+                onclick="playRound('Thanos')">
+                <span class="fighter-number">03</span>
+                <span>THANOS</span>
+              </button>
+            </div>
+
+          </div>
+
+        </section>
       </div>
 
-    </section>
+    </div>
 
-    <section class="fighter-selection">
-
-      <div class="selection-heading dust" style="--dx:-140px; --dy:-80px; --rot:-7deg; --delay:.9s">
-        <p>SELECT YOUR CHARACTER</p>
-        <h2>CHOOSE YOUR FIGHTER</h2>
-      </div>
-
-      <div class="row g-3" id="choiceButtons">
-
-        <div class="col-12 col-md-4">
-          <button
-            class="btn btn-choice w-100"
-            id="CAbtn"
-            onclick="playRound('CA')">
-            <span class="fighter-number">01</span>
-            <span>CAPTAIN AMERICA</span>
-          </button>
-        </div>
-
-        <div class="col-12 col-md-4">
-          <button
-            class="btn btn-choice w-100 dust"
-            style="--dx:60px; --dy:-130px; --rot:12deg; --delay:.6s"
-            id="IMbtn"
-            onclick="playRound('Iron Man')">
-            <span class="fighter-number">02</span>
-            <span>IRON MAN</span>
-          </button>
-        </div>
-
-        <div class="col-12 col-md-4">
-          <button
-            class="btn btn-choice w-100"
-            id="THbtn"
-            onclick="playRound('Thanos')">
-            <span class="fighter-number">03</span>
-            <span>THANOS</span>
-          </button>
-        </div>
-
-      </div>
-
-    </section>
-
+    <!-- WIN BANNER -->
     <div class="win-banner d-none mt-4" id="winBanner">
       <h2 id="winMessage"></h2>
       <button class="btn btn-choice mt-3" id="resetBtn">
@@ -165,8 +181,9 @@
 
     <div class="footer-controls">
 
-      <!-- BUTTON 1: Infinity Gauntlet. Click 5 times = Thanos snap. No JavaScript. -->
+      <!-- Hidden Infinity Gauntlet -->
       <form class="power-group" aria-label="Infinity Gauntlet">
+
         <input type="checkbox" id="snap1" class="sr" aria-label="Gauntlet click 1 of 5">
         <input type="checkbox" id="snap2" class="sr" aria-label="Gauntlet click 2 of 5">
         <input type="checkbox" id="snap3" class="sr" aria-label="Gauntlet click 3 of 5">
@@ -174,25 +191,44 @@
         <input type="checkbox" id="snap5" class="sr" aria-label="Gauntlet click 5 of 5">
 
         <div class="gauntlet-stack">
-          <label for="snap1" class="power-btn gauntlet-btn g1"><span class="power-icon gauntlet-icon"></span><span class="power-text">CLICK ×5</span></label>
-          <label for="snap2" class="power-btn gauntlet-btn g2"><span class="power-icon gauntlet-icon"></span><span class="power-text">4 MORE</span></label>
-          <label for="snap3" class="power-btn gauntlet-btn g3"><span class="power-icon gauntlet-icon"></span><span class="power-text">3 MORE</span></label>
-          <label for="snap4" class="power-btn gauntlet-btn g4"><span class="power-icon gauntlet-icon"></span><span class="power-text">2 MORE</span></label>
-          <label for="snap5" class="power-btn gauntlet-btn g5"><span class="power-icon gauntlet-icon"></span><span class="power-text">SNAP!</span></label>
-          <button type="reset" class="power-btn gauntlet-btn g6"><span class="power-icon gauntlet-icon"></span><span class="power-text">UNDO SNAP</span></button>
+
+          <label for="snap1" class="power-btn gauntlet-btn g1">
+            <span class="power-icon gauntlet-icon"></span>
+            <span class="power-text">CLICK ×5</span>
+          </label>
+
+          <label for="snap2" class="power-btn gauntlet-btn g2">
+            <span class="power-icon gauntlet-icon"></span>
+            <span class="power-text">4 MORE</span>
+          </label>
+
+          <label for="snap3" class="power-btn gauntlet-btn g3">
+            <span class="power-icon gauntlet-icon"></span>
+            <span class="power-text">3 MORE</span>
+          </label>
+
+          <label for="snap4" class="power-btn gauntlet-btn g4">
+            <span class="power-icon gauntlet-icon"></span>
+            <span class="power-text">2 MORE</span>
+          </label>
+
+          <label for="snap5" class="power-btn gauntlet-btn g5">
+            <span class="power-icon gauntlet-icon"></span>
+            <span class="power-text">SNAP!</span>
+          </label>
+
+          <button type="reset" class="power-btn gauntlet-btn g6">
+            <span class="power-icon gauntlet-icon"></span>
+            <span class="power-text">UNDO SNAP</span>
+          </button>
+
         </div>
 
-        <div class="stones" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      </form>
+        <div class="stones" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
 
-      <!-- BUTTON 2: Doomsday. Turns the whole site green. No JavaScript. -->
-      <div class="power-group">
-        <input type="checkbox" id="doomToggle" class="sr" aria-label="Doomsday mode">
-        <label id="doomBtn" for="doomToggle" class="power-btn doom-btn">
-          <span class="power-icon doom-icon"></span>
-          <span class="power-text">DOOMSDAY</span>
-        </label>
-      </div>
+      </form>
 
     </div>
   </footer>
@@ -201,3 +237,4 @@
 
 </body>
 </html>
+```
