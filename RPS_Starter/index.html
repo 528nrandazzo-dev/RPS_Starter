@@ -65,7 +65,11 @@
                     <div class="fighters">
 
                         <!-- CAPTAIN AMERICA -->
-                        <button id="CAbtn" class="fighter-button" onclick="playRound('CA')">
+                        <button
+                            id="CAbtn"
+                            class="fighter-button"
+                            onclick="playRound('CA')"
+                        >
 
                             <div class="card-number">HERO #01</div>
 
@@ -81,7 +85,11 @@
                         </button>
 
                         <!-- IRON MAN -->
-                        <button id="IMbtn" class="fighter-button" onclick="playRound('Iron Man')">
+                        <button
+                            id="IMbtn"
+                            class="fighter-button"
+                            onclick="playRound('Iron Man')"
+                        >
 
                             <div class="card-number">HERO #02</div>
 
@@ -97,7 +105,11 @@
                         </button>
 
                         <!-- THANOS -->
-                        <button id="THbtn" class="fighter-button" onclick="playRound('Thanos')">
+                        <button
+                            id="THbtn"
+                            class="fighter-button"
+                            onclick="playRound('Thanos')"
+                        >
 
                             <div class="card-number">VILLAIN #03</div>
 
@@ -120,16 +132,20 @@
                             hidden
                         >
 
-                            <div class="card-number doom-card-number">SECRET #04</div>
+                            <div class="card-number doom-card-number">
+                                SECRET #04
+                            </div>
 
-                            <div class="fighter-image-frame doom-image-frame">
-                                <img src="Doctor Doom.png" alt="Doctor Doom">
+                            <div class="fighter-image-frame">
+                                <img src="images/Doctor Doom.png" alt="Doctor Doom">
                             </div>
 
                             <span>DOCTOR DOOM</span>
                             <small>RULER OF LATVERIA</small>
 
-                            <div class="select-label doom-select">SECRET CHARACTER</div>
+                            <div class="select-label doom-select">
+                                SECRET CHARACTER
+                            </div>
 
                         </button>
 
@@ -186,7 +202,7 @@
                         <!-- PLAYER -->
                         <div class="fighter-side player-side">
 
-                            <div class="fighter-name" id="playerArenaName">
+                            <div class="fighter-name">
                                 PLAYER
                             </div>
 
@@ -200,7 +216,7 @@
 
                         </div>
 
-                        <!-- VS -->
+                        <!-- VERSUS -->
                         <div class="arena-vs">
                             <span>VS</span>
                         </div>
@@ -231,7 +247,7 @@
                         <!-- CAPTAIN AMERICA SHIELD -->
                         <div class="shield-effect">★</div>
 
-                        <!-- DOCTOR DOOM -->
+                        <!-- DOCTOR DOOM SPECIAL EFFECT -->
                         <div class="doom-energy">
                             <span class="doom-burst-word">DOOM!</span>
                         </div>
@@ -240,7 +256,7 @@
                         <div class="action-burst burst-left">POW!</div>
                         <div class="action-burst burst-right">BAM!</div>
 
-                        <!-- FLOOR -->
+                        <!-- ARENA FLOOR -->
                         <div class="arena-floor"></div>
 
                     </div>
@@ -251,7 +267,7 @@
 
                 </div>
 
-                <!-- RESULT -->
+                <!-- BATTLE REPORT -->
                 <div class="result-panel">
 
                     <div class="panel-heading yellow-heading">
@@ -261,21 +277,6 @@
                     <h2 id="roundResult">
                         WAITING FOR BATTLE...
                     </h2>
-
-                </div>
-
-                <!-- WINNER -->
-                <div id="winBanner" class="win-banner">
-
-                    <div class="panel-heading red-heading">
-                        FINAL ISSUE
-                    </div>
-
-                    <h2 id="winMessage"></h2>
-
-                    <button id="resetBtn" onclick="resetGame()">
-                        PLAY AGAIN
-                    </button>
 
                 </div>
 
@@ -293,7 +294,9 @@
 
                     <h2>THE SIX STONES OF POWER</h2>
 
-                    <p>Collect the stones and unlock the power of the universe.</p>
+                    <p>
+                        Collect the stones and unlock the power of the universe.
+                    </p>
 
                     <div class="gauntlet-stack">
 
@@ -339,12 +342,52 @@
         <footer class="footer">
             <h2>AVENGERS ASSEMBLE!</h2>
             <p>THE END... OR IS IT?</p>
-            <div class="footer-issue">BATTLE CHRONICLES • ISSUE #01</div>
+            <div class="footer-issue">
+                BATTLE CHRONICLES • ISSUE #01
+            </div>
         </footer>
 
     </div>
 
-    <!-- YOUR JAVASCRIPT -->
+    <!-- FULL-SCREEN VICTORY POPUP -->
+    <div id="winBanner" class="win-banner">
+
+        <div class="victory-popup">
+
+            <div class="victory-top">
+                <span>MARVEL BATTLE CHRONICLES</span>
+                <span>FINAL ISSUE</span>
+            </div>
+
+            <div class="victory-content">
+
+                <div class="victory-star">★</div>
+
+                <h2 id="winMessage">
+                    YOU WIN!
+                </h2>
+
+                <p>THE UNIVERSE HAS A NEW CHAMPION!</p>
+
+                <div class="victory-explosion">
+                    VICTORY!
+                </div>
+
+                <button id="resetBtn" onclick="resetGame()">
+                    PLAY AGAIN
+                </button>
+
+            </div>
+
+            <div class="victory-bottom">
+                TO BE CONTINUED...
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- YOUR EXISTING JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>

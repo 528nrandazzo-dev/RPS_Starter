@@ -17,6 +17,7 @@ document.getElementById("playerLabel").textContent = playerName;
 document.querySelector(".player-side .fighter-name").textContent =
     playerName;
 
+
 // UNLOCK DOCTOR DOOM
 document.getElementById("doomBtn").hidden =
     normalizedName !== "doctor doom";
@@ -79,50 +80,38 @@ function playRound(playerChoice) {
         normalizedName !== "doctor doom"
     ) return;
 
-    // LOCK BUTTONS
+    // LOCK BUTTONS DURING ANIMATION
     animationLocked = true;
 
     buttons.forEach(button => button.disabled = true);
 
     clearTimeout(animationTimer);
 
-    animationTimer = setTimeout(() => {
-        animationLocked = false;
-        buttons.forEach(button => button.disabled = gameOver);
-    }, 3400);
-
-    // COMPUTER ALWAYS PICKS A FIGHTER
+    // COMPUTER ALWAYS CHOOSES A CHARACTER
     let computerChoice = getComputerChoice();
 
-    // RESET OLD IMAGES TO RESTART ANIMATIONS
-    playerImage.setAttribute("src", "images/mystery.svg");
-    computerImage.setAttribute("src", "images/mystery.svg");
+    // RESET IMAGES TO RESTART ANIMATIONS
+    playerImage.src = "images/mystery.svg";
+    computerImage.src = "images/mystery.svg";
 
     void arena.offsetWidth;
 
     // SET PLAYER IMAGE
-    if (playerChoice === "Doctor Doom") {
-        playerImage.setAttribute("src", "Doctor Doom.png");
-    } else {
-        playerImage.setAttribute("src", "images/" + playerChoice + ".png");
-    }
+    playerImage.src =
+        playerChoice === "Doctor Doom"
+        ? "images/Doctor Doom.png"
+        : "images/" + playerChoice + ".png";
 
     // SET COMPUTER IMAGE
-    computerImage.setAttribute(
-        "src",
-        "images/" + computerChoice + ".png"
-    );
+    computerImage.src = "images/" + computerChoice + ".png";
 
-    // RESTART CSS ANIMATIONS
     void arena.offsetWidth;
 
     console.log("Player picked:", playerChoice);
     console.log("Computer picked:", computerChoice);
 
-    // CHECK WINNER
+    // DETERMINE WINNER
     let result = determineWinner(playerChoice, computerChoice);
-
-    console.log("Winner:", result);
 
     // UPDATE SCORE
     let resultText = document.getElementById("roundResult");
@@ -140,22 +129,41 @@ function playRound(playerChoice) {
     document.getElementById("playerScore").textContent = playerWins;
     document.getElementById("computerScore").textContent = computerWins;
 
-    // CHECK BEST OF THREE
-    if (playerWins >= 2 || computerWins >= 2) {
+    // FIRST TO THREE WINS
+    if (playerWins >= 3 || computerWins >= 3) {
         gameOver = true;
-
-        // Show final winner after animation
-        setTimeout(() => {
-            document.getElementById("winBanner").style.display = "block";
-
-            document.getElementById("winMessage").textContent =
-                playerWins >= 2
-                ? playerName + " WINS THE SERIES!"
-                : "COMPUTER WINS THE SERIES!";
-
-            buttons.forEach(button => button.disabled = true);
-        }, 3400);
     }
+
+    // UNLOCK OR SHOW FINAL WINNER AFTER ANIMATION
+    animationTimer = setTimeout(function() {
+
+        animationLocked = false;
+
+        if (gameOver) {
+
+            let winBanner = document.getElementById("winBanner");
+            let winMessage = document.getElementById("winMessage");
+
+            winBanner.style.display = "block";
+
+            if (playerWins >= 3) {
+                winMessage.textContent =
+                    playerName + " WINS THE CHAMPIONSHIP!";
+
+                winBanner.classList.add("player-victory");
+            } else {
+                winMessage.textContent =
+                    "COMPUTER WINS THE CHAMPIONSHIP!";
+
+                winBanner.classList.add("computer-victory");
+            }
+
+        }
+
+        buttons.forEach(button => button.disabled = gameOver);
+
+    }, 3400);
+
 }
 
 
@@ -172,15 +180,22 @@ function resetGame() {
     document.getElementById("playerScore").textContent = "0";
     document.getElementById("computerScore").textContent = "0";
 
-    playerImage.setAttribute("src", "images/mystery.svg");
-    computerImage.setAttribute("src", "images/mystery.svg");
+    playerImage.src = "images/mystery.svg";
+    computerImage.src = "images/mystery.svg";
 
     void arena.offsetWidth;
 
     document.getElementById("roundResult").textContent =
         "WAITING FOR BATTLE...";
 
-    document.getElementById("winBanner").style.display = "none";
+    let winBanner = document.getElementById("winBanner");
+
+    winBanner.style.display = "none";
+
+    winBanner.classList.remove(
+        "player-victory",
+        "computer-victory"
+    );
 
     buttons.forEach(button => button.disabled = false);
 }
